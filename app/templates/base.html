@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Task Manager{% endblock %}</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+    nav{background:#0078d4;color:#fff;padding:12px 24px;display:flex;gap:18px;align-items:center}
+    nav a{color:#fff;text-decoration:none}
+    nav .spacer{flex:1}
+    main{max-width:820px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+    .flash{background:#ffe8e8;border:1px solid #f5b5b5;padding:8px 12px;border-radius:4px;margin-bottom:12px}
+    input,select,textarea{width:100%;padding:8px;margin:4px 0 12px;box-sizing:border-box}
+    button,.btn{background:#0078d4;color:#fff;border:0;padding:8px 14px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+    .danger{background:#c62828}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+    .cards{display:flex;gap:12px;flex-wrap:wrap}
+    .card{flex:1;min-width:140px;background:#eef5fc;padding:16px;border-radius:6px;text-align:center}
+    .card b{font-size:28px;display:block}
+    footer{text-align:center;color:#777;font-size:12px;margin:16px}
+  </style>
+</head>
+<body>
+<nav>
+  <strong>Task Manager</strong>
+  {% if g.user %}
+    <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+    <a href="{{ url_for('tasks.list_tasks') }}">Tasks</a>
+    <span class="spacer"></span>
+    <span>{{ g.user['username'] }}</span>
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+  {% else %}
+    <span class="spacer"></span>
+    <a href="{{ url_for('auth.login') }}">Login</a>
+    <a href="{{ url_for('auth.register') }}">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Version {{ app_version }}</footer>
+</body>
+</html>

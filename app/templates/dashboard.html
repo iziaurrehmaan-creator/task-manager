@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+  <div class="card"><b>{{ stats.total }}</b>Total Tasks</div>
+  <div class="card"><b>{{ stats.by_status.todo }}</b>To Do</div>
+  <div class="card"><b>{{ stats.by_status.in_progress }}</b>In Progress</div>
+  <div class="card"><b>{{ stats.by_status.done }}</b>Done</div>
+</div>
+<h3>By Priority</h3>
+<div class="cards">
+  <div class="card"><b>{{ stats.by_priority.high }}</b>High</div>
+  <div class="card"><b>{{ stats.by_priority.medium }}</b>Medium</div>
+  <div class="card"><b>{{ stats.by_priority.low }}</b>Low</div>
+</div>
+<p><a class="btn" href="{{ url_for('tasks.create') }}">+ New Task</a></p>
+{% endblock %}

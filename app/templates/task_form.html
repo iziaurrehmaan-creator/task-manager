@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit Task' if task else 'New Task' }}</h2>
+<form method="post">
+  <label>Title</label><input name="title" value="{{ task.title if task else '' }}" required>
+  <label>Description</label><textarea name="description" rows="3">{{ task.description if task else '' }}</textarea>
+  <label>Priority</label>
+  <select name="priority">
+    {% for p in priorities %}<option value="{{ p }}" {{ 'selected' if (task and task.priority == p) or (not task and p == 'medium') }}>{{ p }}</option>{% endfor %}
+  </select>
+  {% if task %}
+  <label>Status</label>
+  <select name="status">
+    {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if task.status == s }}>{{ s }}</option>{% endfor %}
+  </select>
+  {% endif %}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}
