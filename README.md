@@ -35,4 +35,4 @@ pytest -v
 | APP_VERSION | 1.0.0 | Shown in footer and /health |
 
 ## Team
-(Zia Ur Rehman (iziaurrehmaan-creator): Application development, Git and GitHub setup)
+(- Zia Ur Rehman (iziaurrehmaan-creator): Application development, Git and GitHub setup)
