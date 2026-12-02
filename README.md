@@ -36,4 +36,8 @@ pytest -v
 
 ## Team
 (- Zia Ur Rehman (iziaurrehmaan-creator): Application development, Git and GitHub setup)
+HEAD
 Deployment target: Azure App Service
+
+Deployment target: Azure Virtual Machine
+feature/conflict-b
