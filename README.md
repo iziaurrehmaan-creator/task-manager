@@ -36,3 +36,4 @@ pytest -v
 
 ## Team
 (Add team members and their contributions here)
+- Zia Ur Rehman (iziaurrehmaan-creator): Application development, Git and GitHub setup
