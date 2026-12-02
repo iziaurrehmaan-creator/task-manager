@@ -36,3 +36,4 @@ pytest -v
 
 ## Team
 (- Zia Ur Rehman (iziaurrehmaan-creator): Application development, Git and GitHub setup)
+Deployment target: Azure Virtual Machine
